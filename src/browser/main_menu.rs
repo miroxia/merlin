@@ -40,7 +40,7 @@ impl Browser {
         let row = |label: &str, choice| Row::with_keys(label, choice);
         let on_page = |label: &str, choice| Row::with_keys(label, has_page.then_some(choice));
         let can_import = self.data.is_some();
-        let rows = vec![
+        let mut rows = vec![
             row("New window (Ctrl+N)", Choice::NewWindow(false)),
             row("New private window (Ctrl+Shift+N)", Choice::NewWindow(true)),
             Row::separator(),
@@ -66,6 +66,7 @@ impl Browser {
         let scale = self.window.scale_factor();
         let anchor = self.with_view(|view, _| strip::scaled(view.menu_area(), scale));
         self.panel_from = Some(Target::Menu);
+        self.offer_player(&mut rows);
         self.open_menu(rows, anchor, false);
     }
 

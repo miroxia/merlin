@@ -42,7 +42,7 @@ impl Browser {
         let action = |label, action, is_possible: bool| {
             Row::new(label, is_possible.then_some(Choice::Address(action)))
         };
-        let rows = vec![
+        let mut rows = vec![
             action("Undo", TextAction::Undo, self.address.can_undo()),
             Row::separator(),
             action("Cut", TextAction::Cut, is_selected),
@@ -61,6 +61,7 @@ impl Browser {
             Row::new("Updates", Choice::Updates).with_arrow(),
             Row::new("Report a problem", Choice::Report).with_arrow(),
         ];
+        self.offer_player(&mut rows);
         self.open_menu(rows, anchor, false);
     }
 

@@ -13,6 +13,7 @@ mod main_menu;
 mod passkeys;
 mod pop_ups;
 mod print_page;
+mod protected_video;
 mod reporting;
 mod side_tabs;
 mod signing_in;

@@ -97,7 +97,7 @@ No extension is included. [You add the ones you want](docs/guide.md#extensions),
 | ✅ | Moving in | Brings bookmarks, history and settings from Chrome or Brave, and sign-ins if you want |
 | ✅ | Printing and PDF | With a preview of the sheets |
 | ✅ | The basics | Bookmarks, downloads, uploads, search on the page, zoom, your tabs back after a crash |
-| 🔨 | Protected video | Netflix and others need a licensed decoder |
+| 🔨 | Protected video | [Open Netflix and Disney+ links in an Edge or Chrome player window](docs/guide.md#protected-video). Native playback still needs a licensed decoder |
 | 🔨 | Developer tools | [F12 console, element picker and optional local chat](docs/guide.md#developer-tools-f12) |
 | | **For AI agents** | |
 | ✅ | A browser your agent can drive | An [MCP](https://modelcontextprotocol.io/) server is built in: pages as text, clicks, forms, screenshots. No port is opened, and the agent never sees your tabs or cookies |

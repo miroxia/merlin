@@ -59,6 +59,14 @@ If 3D pages make trouble with your graphics driver, `"webgl": false` in `setting
 
 Pages run in a sandbox. If the system does not allow it, no page opens and the tab says why. `"sandbox": false` in the same file turns the sandbox off. That is less safe: a page that finds a bug in the browser can then reach your files.
 
+## Protected video
+
+On a Netflix title, watch or browse page, or a Disney+ play link, open the main menu or right-click the address bar. Choose **Watch in Edge player window** or **Watch in Chrome player window**. The menu names the browser Sanderling found. Standard installations of Edge or Chrome work as launch targets on Windows, macOS and Linux.
+
+The player is a separate window owned by that browser. It uses its own profile, history and sign-in. You may need to sign in there and press Play. Sanderling sends a public page address with no query string or fragment. On Netflix browse pages it uses the selected title number when available. Private windows omit the action.
+
+Playback depends on the streaming service, your subscription and the browser's protected media support. Close the player to return to Sanderling.
+
 ## Updates
 
 On Windows, the copy from the setup program keeps itself up to date. It looks for a new version a minute after the start and every four hours, with a request that is the same for everybody. Every update has to be signed. A button next to the address bar offers a restart with the same tabs, and a right click on the address bar lets you turn updates off. The copy from the zip, and those for macOS and Linux, do not update themselves. [updater/README.md](../updater/README.md) has the details.

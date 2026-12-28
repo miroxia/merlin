@@ -74,6 +74,7 @@ pub enum Choice {
     ShowDownloads,
     Find,
     PrintPage,
+    Watch(TabId, String),
     FullScreen,
     /// Opens the folder that extensions are put into.
     OpenExtensions,
@@ -548,6 +549,7 @@ impl Browser {
             Choice::ShowDownloads => self.show_downloads(),
             Choice::Find => self.open_find_bar(),
             Choice::PrintPage => self.print_page(),
+            Choice::Watch(tab, url) => self.watch(tab, url),
             Choice::FullScreen => self.tabs.set_fullscreen(!self.tabs.is_fullscreen.get()),
             Choice::OpenExtensions => open_extensions_folder(),
             Choice::Forget(url) => self.forget_page(&url),
