@@ -9,6 +9,25 @@ import re
 import subprocess
 import sys
 
+def archive_name(args):
+    """Select the Windows training record only for a single x64 MSVC target."""
+    shared = "often.profdata.xz"
+    if sys.platform != "win32":
+        return shared
+    targets = []
+    for pos, arg in enumerate(args):
+        if arg == "--target" and pos + 1 < len(args):
+            targets.append(args[pos + 1])
+        elif arg.startswith("--target="):
+            targets.append(arg.split("=", 1)[1])
+    if not targets and os.environ.get("CARGO_BUILD_TARGET"):
+        targets.append(os.environ["CARGO_BUILD_TARGET"])
+    if not targets:
+        version = subprocess.check_output(["rustc", "-vV"], cwd=top, text=True)
+        targets = [line[6:] for line in version.splitlines() if line.startswith("host: ")]
+    return "windows.profdata.xz" if targets == ["x86_64-pc-windows-msvc"] else shared
+
+
 here = pathlib.Path(__file__).resolve().parent
 top = here.parent.parent
 target = pathlib.Path(os.environ.get("CARGO_TARGET_DIR", top / "target")).resolve()
@@ -19,7 +38,9 @@ subprocess.run(["rustc", "--edition", "2024", "-O", "-o", wrapper, here / "wrapp
 environment = dict(os.environ, RUSTC_WRAPPER=str(wrapper))
 if "PROFILE_RECORD" not in environment:
     record = place / "often.profdata"
-    record.write_bytes(lzma.decompress((here / "often.profdata.xz").read_bytes()))
+    archive = here / archive_name(sys.argv[1:])
+    print(f"Using {archive.name}", flush=True)
+    record.write_bytes(lzma.decompress(archive.read_bytes()))
     environment["PROFILE_USE"] = str(record)
 code = subprocess.run(["cargo", "build", *sys.argv[1:]], cwd=top, env=environment).returncode
 if code or "PROFILE_USE" not in environment:

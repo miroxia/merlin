@@ -258,6 +258,16 @@ fn javascript_property_and_call_feedback() {
 }
 
 #[test]
+fn small_loop_calls_follow_changed_targets() {
+    let site = serve(None);
+    let mut agent = Agent::start();
+    agent.call("open", json!({ "url": format!("{}/frame", site.address) })).unwrap();
+    let script = include_str!("j8-loop-helpers.js");
+    let answer = agent.call("evaluate", json!({ "script": script })).unwrap();
+    has(&answer, &["helpers ok"]);
+}
+
+#[test]
 fn branches_calls_and_exception_continuations() {
     let site = serve(None);
     let mut agent = Agent::start();
